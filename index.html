@@ -175,11 +175,20 @@
       const loading = addMessage("생각 중...", "assistant", false);
 
       try {
-        const response = await fetch(API_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          body: JSON.stringify({
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      messages: history
+        .slice(-12)
+        .map(item => ({
+          role: item.type === "assistant" ? "assistant" : "user",
+          content: item.text
+        }))
+    })
+  });
   messages: history
     .slice(-12)
     .map(item => ({
