@@ -179,8 +179,14 @@
           method: "POST",
           headers: {
             "Content-Type": "application/json"
-          },
-          body: JSON.stringify({ message })
+          body: JSON.stringify({
+  messages: history
+    .slice(-12)
+    .map(item => ({
+      role: item.type === "assistant" ? "assistant" : "user",
+      content: item.text
+    }))
+})
         });
 
         const data = await response.json();
