@@ -1,0 +1,12 @@
+
+{
+  "name": "ReAl - Personal Assistant",
+  "short_name": "ReAl",
+  "description": "Your personal AI assistant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#111827",
+  "orientation": "portrait"
+}
