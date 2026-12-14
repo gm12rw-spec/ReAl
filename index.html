@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>ReAl - Personal Assistant</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #111827;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 20px;
+      border-bottom: 1px solid #374151;
+      font-size: 23px;
+      font-weight: bold;
+    }
+    main {
+      max-width: 650px;
+      margin: auto;
+      padding: 25px 18px 100px;
+    }
+    .welcome {
+      margin-top: 55px;
+      text-align: center;
+    }
+    .welcome h1 { font-size: 38px; }
+    .welcome p { color: #9ca3af; }
+    #messages {
+      margin-top: 35px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .message {
+      padding: 13px 16px;
+      border-radius: 15px;
+      max-width: 85%;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .user {
+      background: #2563eb;
+      align-self: flex-end;
+    }
+    .assistant {
+      background: #374151;
+      align-self: flex-start;
+    }
+    .input-area {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 15px;
+      background: #111827;
+    }
+    .input-box {
+      max-width: 650px;
+      margin: auto;
+      display: flex;
+      gap: 8px;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid #4b5563;
+      background: #1f2937;
+      color: white;
+      font-size: 16px;
+    }
+    button {
+      padding: 0 19px;
+      border: none;
+      border-radius: 12px;
+      background: #2563eb;
+      color: white;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header>ReAl</header>
+  <main>
+    <section class="welcome" id="welcome">
+      <h1>ReAl</h1>
+      <p>Your personal AI assistant.</p>
+      <p>무엇을 도와줄까?</p>
+    </section>
+    <div id="messages"></div>
+  </main>
+
+  <div class="input-area">
+    <div class="input-box">
+      <input id="userInput" placeholder="ReAl에게 메시지 보내기..."
+        onkeydown="if(event.key==='Enter') sendMessage()">
+      <button onclick="sendMessage()">전송</button>
+    </div>
+  </div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      const message = input.value.trim();
+      if (!message) return;
+
+      document.getElementById('welcome').style.display = 'none';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'message user';
+      bubble.textContent = message;
+      document.getElementById('messages').appendChild(bubble);
+
+      const notice = document.createElement('div');
+      notice.className = 'message assistant';
+      notice.textContent = '메시지가 입력됐어! AI 연결은 다음 개발 단계에서 진행할게.';
+      document.getElementById('messages').appendChild(notice);
+
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
